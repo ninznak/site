@@ -1,0 +1,63 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Куриленко Александр | 3D Моделирование и Скульптинг, монеты, медали{% endblock %}
+
+{% block content %}
+    <section class="intro-text">
+        <h2>Цифровая скульптура, моделлинг, визуализация</h2>
+        <p><strong>Добро пожаловать в мою уютную студию! </strong><br>Я профессионально занимаюсь <strong>3D моделированием</strong> и <strong>цифровым скульптингом</strong> в таких программах как ZBrush, Blender, Maya. Специализируюсь на низком рельефе, скульптинге <strong>монет</strong> и <strong>медалей</strong>. Также делаю высокоточное <strong>3D сканирование</strong> объектов различного размера для последующего моделирования, реверс-инжиниринга или 3D печати.</p>
+    </section>
+
+    <h2><a href="{% url 'sculpting' %}">Трёхмерный скульптинг</a></h2>
+    <div class="pixel-gallery" id="sculptingGallery">
+        <img src="{% static 'images/1.JPEG' %}" alt="3D скульптинг 1" class="pixel-image">
+        <img src="{% static 'images/111.JPEG' %}" alt="3D скульптинг 2" class="pixel-image">
+        <img src="{% static 'images/pic1.jpg' %}" alt="3D скульптинг 3" class="pixel-image">
+        <img src="{% static 'images/22.PNG' %}" alt="3D скульптинг 4" class="pixel-image">
+        <img src="{% static 'images/4.PNG' %}" alt="3D скульптинг 5" class="pixel-image">
+        <img src="{% static 'images/6.JPG' %}" alt="3D скульптинг 6" class="pixel-image">
+    </div>
+
+    <h2>CAD моделирование и генеративный дизайн</h2>
+    <div class="pixel-gallery" id="cadGallery">
+        <div class="image-pair">
+            <img src="{% static 'images/cad/1cad.jpg' %}" alt="CAD моделирование 1" class="pixel-image main-image">
+            <img src="{% static 'images/cad/11cad.jpg' %}" alt="CAD моделирование 1 альтернативный вид" class="pixel-image hover-image">
+        </div>
+        <div class="image-pair">
+            <img src="{% static 'images/cad/2cad.jpg' %}" alt="CAD моделирование 2" class="pixel-image main-image">
+            <img src="{% static 'images/cad/22cad.jpg' %}" alt="CAD моделирование 2 альтернативный вид" class="pixel-image hover-image">
+        </div>
+        <div class="image-pair">
+            <img src="{% static 'images/cad/3cad.jpg' %}" alt="CAD моделирование 3" class="pixel-image main-image">
+            <img src="{% static 'images/cad/33cad.jpg' %}" alt="CAD моделирование 3 альтернативный вид" class="pixel-image hover-image">
+        </div>
+        <div class="image-pair">
+            <img src="{% static 'images/cad/4cad.jpg' %}" alt="CAD моделирование 4" class="pixel-image main-image">
+            <img src="{% static 'images/cad/44cad.jpg' %}" alt="CAD моделирование 4 альтернативный вид" class="pixel-image hover-image">
+        </div>
+        <div class="image-pair">
+            <img src="{% static 'images/cad/5cad.jpg' %}" alt="CAD моделирование 5" class="pixel-image main-image">
+            <img src="{% static 'images/cad/55cad.jpg' %}" alt="CAD моделирование 5 альтернативный вид" class="pixel-image hover-image">
+        </div>
+    </div>
+
+    <h2><a href="{% url 'scan' %}">Трёхмерное сканирование объектов</a></h2>
+    <div class="pixel-gallery" id="scanGallery">
+        <img src="{% static 'images/s1.png' %}" alt="3D сканирование 1" class="pixel-image">
+        <img src="{% static 'images/s2.JPEG' %}" alt="3D сканирование 2" class="pixel-image">
+        <img src="{% static 'images/s3.JPEG' %}" alt="3D сканирование 3" class="pixel-image">
+        <img src="{% static 'images/s4.JPEG' %}" alt="3D сканирование 4" class="pixel-image">
+        <img src="{% static 'images/s5.JPEG' %}" alt="3D сканирование 5" class="pixel-image">
+        <img src="{% static 'images/s6.png' %}" alt="3D сканирование 6" class="pixel-image">
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Трёхмерный скульптинг - Куриленко Александр{% endblock %}
+
+{% block content %}
+    <div class="page-content">
+        <h2>Трёхмерный скульптинг</h2>
+        <div class="pixel-gallery">
+            <img src="{% static 'images/1.JPEG' %}" alt="3D скульптинг 1" class="pixel-image">
+            <img src="{% static 'images/111.JPEG' %}" alt="3D скульптинг 2" class="pixel-image">
+            <img src="{% static 'images/pic1.jpg' %}" alt="3D скульптинг 3" class="pixel-image">
+            <img src="{% static 'images/22.PNG' %}" alt="3D скульптинг 4" class="pixel-image">
+            <img src="{% static 'images/4.PNG' %}" alt="3D скульптинг 5" class="pixel-image">
+            <img src="{% static 'images/6.JPG' %}" alt="3D скульптинг 6" class="pixel-image">
+        </div>
+        <p>Профессиональный цифровой скульптинг в ZBrush, Blender, Maya. Специализация: монеты, медали, портреты.</p>
+        <a href="{% url 'home' %}" class="back-link">Вернуться на главную</a>
+    </div>
+{% endblock %}

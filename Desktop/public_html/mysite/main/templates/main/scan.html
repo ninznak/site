@@ -1,0 +1,20 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}3D Сканирование - Куриленко Александр{% endblock %}
+
+{% block content %}
+    <div class="page-content">
+        <h2>Трехмерное (3D) сканирование объектов</h2>
+        <div class="pixel-gallery">
+            <img src="{% static 'images/s1.png' %}" alt="3D сканирование 1" class="pixel-image">
+            <img src="{% static 'images/s2.JPEG' %}" alt="3D сканирование 2" class="pixel-image">
+            <img src="{% static 'images/s3.JPEG' %}" alt="3D сканирование 3" class="pixel-image">
+            <img src="{% static 'images/s4.JPEG' %}" alt="3D сканирование 4" class="pixel-image">
+            <img src="{% static 'images/s5.JPEG' %}" alt="3D сканирование 5" class="pixel-image">
+            <img src="{% static 'images/s6.png' %}" alt="3D сканирование 6" class="pixel-image">
+        </div>
+        <p>Мы предлагаем услуги 3D сканирования объектов от 5 мм до 20 см - от ювелирного камня до лица.</p>
+        <a href="{% url 'home' %}" class="back-link">Вернуться на главную</a>
+    </div>
+{% endblock %}
