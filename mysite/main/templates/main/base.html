@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Куриленко Александр | 3D Моделирование и Скульптинг{% endblock %}</title>
+    <meta name="description" content="Профессиональные услуги 3D художника: цифровой скульптинг, медали, монеты, 3D сканирование объектов">
+    <meta name="keywords" content="3d моделирование, 3d скульптинг, zbrush, cad, медали, монеты, генеративный дизайн, fusion 360, 3d сканирование, 3d художник, 3d визуализация, 3d печать">
+    <meta name="author" content="Куриленко Александр (AlexKo Artist)">
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="content-wrapper">
+
+<header>
+    <h1><a href="{% url 'home' %}">Творческая студия трёхмерного моделирования<br> и цифровой скульптуры Александра Куриленко</a></h1>
+    <p>Профессиональный <strong>3D скульптинг</strong>, <strong>моделирование наград</strong>, <strong>моделирование монет</strong> и <strong>3D сканирование</strong> объектов от 5мм до 20см.</p>
+    
+    <nav class="main-nav">
+        <a href="{% url 'home' %}">Главная</a>
+        <a href="{% url 'about' %}">Обо мне</a>
+        <a href="{% url 'contact' %}">Контакты</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>&copy; 2026 AlexKo Artist. All rights reserved.</p>
+    <p>ИП Куриленко А.А.</p>
+    <p>mail: me@nobito.ru</p>
+</footer>
+</div>
+
+<div class="side-decoration left-decoration"></div>
+<div class="side-decoration right-decoration"></div>
+
+<script src="{% static 'js/image-effects.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

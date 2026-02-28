@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Контакты - Куриленко Александр{% endblock %}
+
+{% block content %}
+    <div class="page-content">
+        <h2>Свяжитесь со мной</h2>
+        
+        <div class="contact-info">
+            <p><strong>Email:</strong> me@nobito.ru</p>
+            <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+        </div>
+        
+        <div class="contact-form-container">
+            <h3>Отправить сообщение</h3>
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="post" class="contact-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                    <div class="error">{{ form.name.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.email.label_tag }}
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <div class="error">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.subject.label_tag }}
+                    {{ form.subject }}
+                    {% if form.subject.errors %}
+                    <div class="error">{{ form.subject.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    {{ form.message.label_tag }}
+                    {{ form.message }}
+                    {% if form.message.errors %}
+                    <div class="error">{{ form.message.errors }}</div>
+                    {% endif %}
+                </div>
+                <button type="submit" class="submit-btn">Отправить</button>
+            </form>
+        </div>
+        
+        <a href="{% url 'home' %}" class="back-link">Вернуться на главную</a>
+    </div>
+{% endblock %}
