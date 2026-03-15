@@ -8,33 +8,32 @@
     <meta name="description" content="Профессиональные услуги 3D художника: цифровой скульптинг, медали, монеты, 3D сканирование объектов">
     <meta name="keywords" content="3d моделирование, 3d скульптинг, zbrush, cad, медали, монеты, генеративный дизайн, fusion 360, 3d сканирование, 3d художник, 3d визуализация, 3d печать">
     <meta name="author" content="Куриленко Александр (AlexKo Artist)">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    
     {% block extra_head %}{% endblock %}
 </head>
 <body>
 <div class="content-wrapper">
-
-<header>
-    <h1><a href="{% url 'home' %}">Творческая студия трёхмерного моделирования<br> и цифровой скульптуры Александра Куриленко</a></h1>
-    <p>Профессиональный <strong>3D скульптинг</strong>, <strong>моделирование наград</strong>, <strong>моделирование монет</strong> и <strong>3D сканирование</strong> объектов от 5мм до 20см.</p>
-    
-    <nav class="main-nav">
-        <a href="{% url 'home' %}">Главная</a>
-        <a href="{% url 'about' %}">Обо мне</a>
-        <a href="{% url 'contact' %}">Контакты</a>
-    </nav>
+<header class="site-header" role="banner">
+    <div class="site-container header-inner">
+        <h1 class="site-title"><a href="{% url 'home' %}">Творческая студия трёхмерного моделирования<br> и цифровой скульптуры Александра Куриленко</a></h1>
+        <p class="site-tagline">Профессиональный <strong>3D скульптинг</strong>, <strong>моделирование наград</strong>, <strong>моделирование монет</strong> и <strong>3D сканирование</strong> объектов от 5мм до 20см.</p>
+        {% include 'main/includes/_nav.html' %}
+    </div>
 </header>
 
-<main>
-    {% block content %}{% endblock %}
+<main class="site-main" role="main">
+    <div class="site-container">
+        {% block content %}{% endblock %}
+    </div>
 </main>
 
-<footer>
-    <p>&copy; 2026 AlexKo Artist. All rights reserved.</p>
-    <p>ИП Куриленко А.А.</p>
-    <p>mail: me@nobito.ru</p>
+<footer class="site-footer" role="contentinfo">
+    <div class="site-container footer-inner">
+        {% include 'main/includes/_footer.html' %}
+    </div>
 </footer>
 </div>
 

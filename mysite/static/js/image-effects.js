@@ -257,8 +257,8 @@ function addSmoothAnimations() {
         rootMargin: '50px' 
     });
     
-    // Наблюдаем за всеми изображениями
-    const observedElements = document.querySelectorAll('.pixel-image, .image-pair');
+    // Наблюдаем за изображениями и карточками (новости, форум, маркет)
+    const observedElements = document.querySelectorAll('.pixel-image, .image-pair, .article-card, .forum-category, .market-item');
     
     if (observedElements.length === 0) {
         console.warn('Элементы для анимации не найдены');

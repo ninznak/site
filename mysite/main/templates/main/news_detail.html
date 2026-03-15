@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}{{ article.title }} — Куриленко Александр{% endblock %}
+
+{% block content %}
+    <div class="page-content">
+        <article class="text-content">
+            <h2>{{ article.title }}</h2>
+            <p class="article-meta">
+                {% if article.published_at %}
+                    {{ article.published_at|date:"d.m.Y" }}
+                {% else %}
+                    {{ article.created_at|date:"d.m.Y" }}
+                {% endif %}
+            </p>
+            <div class="article-body">
+                {{ article.content|linebreaks }}
+            </div>
+        </article>
+        <a href="{% url 'news_list' %}" class="back-link">Все новости</a>
+        <a href="{% url 'home' %}" class="back-link">На главную</a>
+    </div>
+{% endblock %}
